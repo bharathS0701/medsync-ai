@@ -1,0 +1,212 @@
+{
+  "complaints": {
+    "leg_pain": {
+      "keywords": ["leg", "knee", "thigh", "calf", "ankle", "foot", "shin", "hamstring", "पैरों", "टांग", "घुटने", "கால்", "முழங்கால்"],
+      "name": "Leg / Lower Limb Pain",
+      "relevant_parameters": [
+        "location",
+        "onset",
+        "duration",
+        "severity",
+        "character",
+        "injury_trauma",
+        "swelling",
+        "difficulty_walking",
+        "numbness_weakness",
+        "aggravating_factors",
+        "relieving_factors"
+      ],
+      "touch_options": {
+        "location": ["Thigh", "Knee", "Calf", "Ankle", "Foot", "Whole leg"],
+        "severity": ["😊 Mild (1-3)", "😐 Moderate (4-6)", "😣 Severe (7-9)", "😫 Very Severe (10)"],
+        "character": ["Dull aching", "Sharp shooting / Sciatic", "Throbbing / Swollen", "Cramping / Spasm", "Stiffness"],
+        "aggravating_factors": ["Worse when walking/bearing weight", "Worse when bending knee", "Worse at night/rest", "Constant pain"],
+        "associated_symptoms": ["Visible swelling", "Numbness / Tingling", "Redness / Warmth", "Difficulty walking", "None"]
+      },
+      "suggestions": [
+        "I have pain around my knee",
+        "It started after a fall or injury",
+        "There is noticeable swelling",
+        "It hurts when I put weight on it"
+      ],
+      "red_flags": [
+        "acute sudden severe calf pain with swelling (possible DVT)",
+        "inability to feel or move toes/foot (compartment syndrome / acute ischemia)",
+        "open fracture or severe bone deformity",
+        "cold pale pulseless limb"
+      ]
+    },
+    "stomach_pain": {
+      "keywords": ["stomach", "abdomen", "belly", "tummy", "cramp", "gastric", "acidity", "पेट", "வயிறு"],
+      "name": "Stomach / Abdominal Pain",
+      "relevant_parameters": [
+        "location",
+        "onset",
+        "duration",
+        "severity",
+        "character",
+        "relation_to_food",
+        "nausea",
+        "vomiting",
+        "bowel_changes",
+        "fever",
+        "aggravating_factors",
+        "relieving_factors"
+      ],
+      "touch_options": {
+        "location": ["Upper abdomen (Epigastric)", "Lower abdomen", "Right side", "Left side", "Around navel", "All over"],
+        "severity": ["😊 Mild (1-3)", "😐 Moderate (4-6)", "😣 Severe (7-9)", "😫 Very Severe (10)"],
+        "character": ["Burning / Acid sensation", "Sharp stabbing", "Dull constant ache", "Cramping / Colicky"],
+        "aggravating_factors": ["Worse after eating", "Worse on empty stomach", "Worse with spicy/oily food", "Relieved after antacids/milk"],
+        "associated_symptoms": ["Nausea", "Vomiting", "Bloating / Gas", "Heartburn / Acidity", "Loose stools", "None"]
+      },
+      "suggestions": [
+        "It becomes worse after eating",
+        "I feel nauseous but haven't vomited",
+        "It feels like burning in my upper stomach",
+        "It is worse on an empty stomach"
+      ],
+      "red_flags": [
+        "severe sudden onset peritoneal pain",
+        "rigid board-like abdomen",
+        "vomiting blood or coffee-ground vomit",
+        "black tarry stools (melena)",
+        "high fever with acute jaundice"
+      ]
+    },
+    "chest_pain": {
+      "keywords": ["chest", "retrosternal", "heart", "rib", "pectoral", "सीने", "छाती", "நெஞ்சு"],
+      "name": "Chest Pain / Discomfort",
+      "relevant_parameters": [
+        "location",
+        "onset",
+        "duration",
+        "character",
+        "radiation",
+        "severity",
+        "breathlessness",
+        "sweating",
+        "palpitations",
+        "aggravating_factors",
+        "relieving_factors"
+      ],
+      "touch_options": {
+        "location": ["Center of chest (Retrosternal)", "Left side of chest", "Right side of chest", "Radiating to left arm/jaw"],
+        "severity": ["😊 Mild (1-3)", "😐 Moderate (4-6)", "😣 Severe (7-9)", "😫 Very Severe (10)"],
+        "character": ["Heavy pressure / Tightness", "Sharp pinching on breathing", "Burning sensation", "Dull ache"],
+        "aggravating_factors": ["Worse with exertion / walking", "Worse with deep breathing", "Worse after heavy meals", "Constant"],
+        "associated_symptoms": ["Shortness of breath", "Cold sweating", "Palpitations / Fast heartbeat", "Dizziness", "None"]
+      },
+      "suggestions": [
+        "It feels like a heavy tightness in the center of my chest",
+        "It is worse when I climb stairs",
+        "I also feel slightly breathless",
+        "It radiates to my left shoulder"
+      ],
+      "red_flags": [
+        "crushing retrosternal pressure radiating to left arm or jaw",
+        "chest pain accompanied by cold sweats / diaphoresis",
+        "acute dyspnea / shortness of breath",
+        "syncope or loss of consciousness"
+      ]
+    },
+    "headache": {
+      "keywords": ["headache", "head", "migraine", "temple", "forehead", "सिरदर्द", "सिर", "தலைவலி"],
+      "name": "Headache / Cranial Discomfort",
+      "relevant_parameters": [
+        "location",
+        "onset",
+        "duration",
+        "character",
+        "severity",
+        "visual_symptoms",
+        "vomiting",
+        "photophobia",
+        "neurological_symptoms"
+      ],
+      "touch_options": {
+        "location": ["Forehead / Front", "One side (Right/Left temple)", "Back of head & neck", "Behind eyes", "Whole head"],
+        "severity": ["😊 Mild (1-3)", "😐 Moderate (4-6)", "😣 Severe (7-9)", "😫 Very Severe (10)"],
+        "character": ["Throbbing / Pulsating", "Tight band / Tension", "Sharp stabbing", "Dull heavy pressure"],
+        "aggravating_factors": ["Worse with bright light/noise", "Worse with stress/screen time", "Worse with bending forward", "Lack of sleep"],
+        "associated_symptoms": ["Nausea / Vomiting", "Sensitivity to light/sound", "Blurry vision / Aura", "Neck stiffness", "None"]
+      },
+      "suggestions": [
+        "It is a throbbing pain on one side of my head",
+        "It gets worse with bright light",
+        "I have nausea along with the headache",
+        "It feels like a tight band around my forehead"
+      ],
+      "red_flags": [
+        "sudden severe thunderclap headache",
+        "headache with high fever and stiff neck",
+        "headache with facial droop, arm weakness, or slurred speech",
+        "headache following recent head trauma"
+      ]
+    },
+    "fever": {
+      "keywords": ["fever", "temperature", "chills", "shivering", "pyrexia", "बुखार", "तापमान", "காய்ச்சல்"],
+      "name": "Fever & Constitutional Symptoms",
+      "relevant_parameters": [
+        "onset",
+        "duration",
+        "temperature_grade",
+        "chills",
+        "sweating",
+        "cough_throat",
+        "body_ache",
+        "medication_taken"
+      ],
+      "touch_options": {
+        "duration": ["Today (Started suddenly)", "2–3 days", "1 week", "More than 1 week"],
+        "severity": ["Low grade (99-100 F)", "Moderate (101-102 F)", "High grade (103+ F)", "Not measured"],
+        "character": ["Continuous fever", "Intermittent (comes and goes)", "Fever with chills & shivering", "Fever mostly in evening"],
+        "associated_symptoms": ["Severe body ache / Joint pain", "Cough & sore throat", "Chills & shivering", "Headache & weakness", "None"]
+      },
+      "suggestions": [
+        "I have fever with chills since yesterday",
+        "I took Paracetamol 650mg which lowered it temporarily",
+        "I also have body ache and fatigue",
+        "I have a sore throat and cough"
+      ],
+      "red_flags": [
+        "high fever above 104 F with confusion or drowsiness",
+        "fever with dark purple petechial rash",
+        "fever with severe difficulty breathing",
+        "fever with rigid neck stiffness"
+      ]
+    },
+    "back_pain": {
+      "keywords": ["back", "spine", "lumbar", "sciatica", "disc", "पीठ", "कमर", "முதுகு"],
+      "name": "Back Pain / Spinal Discomfort",
+      "relevant_parameters": [
+        "location",
+        "onset",
+        "duration",
+        "severity",
+        "character",
+        "radiation_to_legs",
+        "stiffness",
+        "aggravating_factors",
+        "relieving_factors"
+      ],
+      "touch_options": {
+        "location": ["Lower back (Lumbar)", "Upper back / Shoulder blades", "Middle back", "Lower back radiating down leg"],
+        "severity": ["😊 Mild (1-3)", "😐 Moderate (4-6)", "😣 Severe (7-9)", "😫 Very Severe (10)"],
+        "character": ["Dull constant ache", "Sharp catching pain on movement", "Stiffness in morning", "Shooting / Electric shock"],
+        "aggravating_factors": ["Worse with sitting / bending", "Worse with standing / walking", "Worse lifting objects", "Relieved when lying flat"]
+      },
+      "suggestions": [
+        "It is a dull ache in my lower back",
+        "It started after lifting something heavy",
+        "The pain shoots down to my right leg",
+        "It feels very stiff in the morning"
+      ],
+      "red_flags": [
+        "back pain accompanied by loss of bowel or bladder control (Cauda Equina)",
+        "sudden severe weakness or numbness in both legs",
+        "back pain with unexplained weight loss and fever"
+      ]
+    }
+  }
+}
