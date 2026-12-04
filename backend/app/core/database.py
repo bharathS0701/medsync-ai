@@ -119,8 +119,29 @@ class InMemoryMongoCollection:
 class DatabaseManager:
     """Manages collections with auto-seeding for prototype hackathon demonstration."""
     def __init__(self):
-        storage_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data")
-        os.makedirs(storage_dir, exist_ok=True)
+        import shutil
+        import tempfile
+
+        bundled_dir = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data"))
+        storage_dir = bundled_dir
+        try:
+            os.makedirs(storage_dir, exist_ok=True)
+            probe = os.path.join(storage_dir, ".write_test")
+            with open(probe, "w") as f:
+                f.write("ok")
+            os.remove(probe)
+        except OSError:
+            storage_dir = os.path.join(tempfile.gettempdir(), "medikiosk_data")
+            os.makedirs(storage_dir, exist_ok=True)
+            if os.path.isdir(bundled_dir):
+                for fname in os.listdir(bundled_dir):
+                    if fname.endswith(".json"):
+                        dst = os.path.join(storage_dir, fname)
+                        if not os.path.exists(dst):
+                            try:
+                                shutil.copy2(os.path.join(bundled_dir, fname), dst)
+                            except OSError:
+                                pass
         
         self.patients = InMemoryMongoCollection("patients", os.path.join(storage_dir, "patients.json"))
         self.encounters = InMemoryMongoCollection("encounters", os.path.join(storage_dir, "encounters.json"))

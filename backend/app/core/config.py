@@ -1,8 +1,25 @@
 import os
+import tempfile
 from dotenv import load_dotenv
 
 env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), ".env")
 load_dotenv(env_path)
+
+
+def _resolve_upload_dir() -> str:
+    preferred = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "uploads")
+    try:
+        os.makedirs(preferred, exist_ok=True)
+        probe = os.path.join(preferred, ".write_test")
+        with open(probe, "w") as f:
+            f.write("ok")
+        os.remove(probe)
+        return preferred
+    except OSError:
+        fallback = os.path.join(tempfile.gettempdir(), "medikiosk_uploads")
+        os.makedirs(fallback, exist_ok=True)
+        return fallback
+
 
 class Settings:
     PROJECT_NAME: str = "MEDIKIOSK API"
@@ -29,7 +46,7 @@ class Settings:
     OPENAI_BASE_URL: str = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
     
     # File Storage
-    UPLOAD_DIR: str = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "uploads")
+    UPLOAD_DIR: str = _resolve_upload_dir()
     
     # CORS
     CORS_ORIGINS: list[str] = [
@@ -43,4 +60,3 @@ class Settings:
     ]
 
 settings = Settings()
-os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
