@@ -32,7 +32,9 @@ export const AIConversation: React.FC = () => {
   const [redFlag, setRedFlag] = useState<RedFlagAlert>({ triggered: false, severity: 'NORMAL', keywordsFound: [] });
   const [activeSpeechId, setActiveSpeechId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [showLiveSummary, setShowLiveSummary] = useState(true);
+  const [showLiveSummary, setShowLiveSummary] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
   
   // Auto speak questions & optional auto-mic after AI speaks
   const [autoSpeakAI, setAutoSpeakAI] = useState(true);
@@ -489,46 +491,48 @@ export const AIConversation: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Top Intake Interface Mode Selector & Gemini LLM Status */}
-      <div className="max-w-5xl mx-auto space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2 p-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div className="flex items-center space-x-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
+      <div className="max-w-6xl mx-auto space-y-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="flex items-center space-x-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl w-full sm:w-auto">
             <button
+              type="button"
               onClick={() => setViewMode('vcm')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-2 ${
+              className={`flex-1 sm:flex-initial justify-center px-3 sm:px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-all flex items-center space-x-1.5 ${
                 viewMode === 'vcm'
                   ? 'bg-teal-500 text-slate-950 shadow-md'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <Mic className="w-3.5 h-3.5" />
+              <Mic className="w-3.5 h-3.5 shrink-0" />
               <span>{t('mode_voice_ai')}</span>
             </button>
             
             <button
+              type="button"
               onClick={() => setViewMode('interactive')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-2 ${
+              className={`flex-1 sm:flex-initial justify-center px-3 sm:px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-all flex items-center space-x-1.5 ${
                 viewMode === 'interactive'
                   ? 'bg-blue-600 text-white shadow-md'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <MessageSquare className="w-3.5 h-3.5" />
+              <MessageSquare className="w-3.5 h-3.5 shrink-0" />
               <span>{t('mode_interactive_chat')}</span>
             </button>
           </div>
 
-          <div className="flex items-center space-x-2 pr-1">
+          <div className="flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={() => setShowKeyForm(!showKeyForm)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center space-x-1.5 ${
+              className={`w-full sm:w-auto justify-center px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center space-x-1.5 whitespace-nowrap ${
                 geminiConnected
                   ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300'
                   : 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/60'
               }`}
               title="Click to connect or update Google Gemini API key on backend"
             >
-              <Key className="w-3.5 h-3.5" />
+              <Key className="w-3.5 h-3.5 shrink-0" />
               <span>
                 {geminiConnected
                   ? `${t('gemini_live_badge')} (${geminiModel})`
@@ -541,19 +545,19 @@ export const AIConversation: React.FC = () => {
         {showKeyForm && (
           <form
             onSubmit={handleConnectGemini}
-            className="p-3 bg-white dark:bg-slate-900 rounded-2xl border border-amber-200 dark:border-amber-800 shadow-sm flex flex-col sm:flex-row items-center gap-2"
+            className="p-3 bg-white dark:bg-slate-900 rounded-2xl border border-amber-200 dark:border-amber-800 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
           >
             <input
               type="password"
               value={geminiKeyInput}
               onChange={(e) => setGeminiKeyInput(e.target.value)}
               placeholder="Paste your Google Gemini API Key (verified & saved on backend .env only)..."
-              className="flex-1 w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="flex-1 min-w-0 px-3.5 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
             <button
               type="submit"
               disabled={savingKey || !geminiKeyInput.trim()}
-              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs disabled:opacity-50 shrink-0"
+              className="w-full sm:w-auto px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs disabled:opacity-50 shrink-0"
             >
               {savingKey ? 'Verifying...' : 'Verify & Connect Gemini'}
             </button>
@@ -569,82 +573,56 @@ export const AIConversation: React.FC = () => {
         <VoiceConsultationVCM onProceedToSummary={() => setPatientStep('summary')} />
       ) : (
         /* VIEW MODE 2: Interactive Chat & Touch Mode */
-        <div className="max-w-5xl mx-auto flex flex-col lg:flex-row gap-5 h-[calc(100vh-14rem)] min-h-[650px]">
+        <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-4 lg:gap-5 lg:h-[calc(100dvh-13.5rem)] lg:min-h-[560px] lg:max-h-[780px]">
       
       {/* Main Conversational Window */}
-      <div className="flex-1 flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden relative transition-colors">
+      <div className="flex-1 min-h-[520px] max-h-[78dvh] lg:max-h-none lg:min-h-0 flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden relative transition-colors">
         
         {/* Top Header: Status & Controls */}
-        <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-slate-50 to-slate-100/90 dark:from-slate-800 dark:to-slate-900 shrink-0">
-          <div className="flex items-center justify-between mb-2.5">
-            <div className="flex items-center space-x-3">
-              <div className={`p-2.5 rounded-2xl text-white shadow-md relative ${isAyush ? 'bg-emerald-600' : 'bg-blue-600'}`}>
+        <div className="p-3.5 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-slate-50 to-slate-100/90 dark:from-slate-800 dark:to-slate-900 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-2.5">
+            <div className="flex items-center space-x-3 min-w-0">
+              <div className={`p-2 sm:p-2.5 rounded-2xl text-white shadow-md relative shrink-0 ${isAyush ? 'bg-emerald-600' : 'bg-blue-600'}`}>
                 <Bot className="w-5 h-5 animate-pulse" />
                 <span className="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 border-2 border-white dark:border-slate-900 rounded-full"></span>
               </div>
-              <div>
-                <div className="flex items-center space-x-2">
-                  <h3 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-1.5">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <h3 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-1.5 truncate">
                     <span>{t('intake_title_card')}</span>
-                    <Sparkles className="w-4 h-4 text-amber-500" />
+                    <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
                   </h3>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${themeClasses.badgeBg} ${themeClasses.badgeText}`}>
-                    {isAyush ? `🌿 ${t('ayush_mode_badge')}` : `🩺 ${t('allopathy_mode_badge')}`}
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${themeClasses.badgeBg} ${themeClasses.badgeText}`}>
+                    {isAyush ? `🌿 ${t('ayush_short')}` : `🩺 ${t('allopathy_short')}`}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">
                   {isAyush ? t('ayush_sub_desc') : t('allopathy_sub_desc')}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center space-x-2">
-              {/* Medicine Type Switcher on Header */}
-              <div className="flex items-center p-1 bg-slate-200/80 dark:bg-slate-800 rounded-xl border border-slate-300/60 dark:border-slate-700">
-                <button
-                  onClick={() => setMode('allopathy')}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center space-x-1 ${
-                    !isAyush 
-                      ? 'bg-blue-600 text-white shadow-xs' 
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
-                  }`}
-                  title={t('mode_allopathy')}
-                >
-                  <Stethoscope className="w-3.5 h-3.5" />
-                  <span className="hidden md:inline">{t('allopathy_short')}</span>
-                </button>
-                <button
-                  onClick={() => setMode('ayush')}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center space-x-1 ${
-                    isAyush 
-                      ? 'bg-emerald-600 text-white shadow-xs' 
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
-                  }`}
-                  title={t('mode_ayush')}
-                >
-                  <Leaf className="w-3.5 h-3.5" />
-                  <span className="hidden md:inline">{t('ayush_short')}</span>
-                </button>
-              </div>
-
+            <div className="flex items-center justify-end flex-wrap gap-1.5 shrink-0">
               {/* Toggle Live Summary Drawer */}
               <button
+                type="button"
                 onClick={() => setShowLiveSummary(!showLiveSummary)}
-                className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center space-x-1.5 transition-all ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center space-x-1.5 whitespace-nowrap transition-all ${
                   showLiveSummary 
                     ? 'bg-blue-50 dark:bg-blue-950 border-blue-300 dark:border-blue-700 text-blue-700 dark:text-blue-300' 
                     : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50'
                 }`}
                 title={t('live_notebook_title')}
               >
-                <Activity className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">{t('notebook_btn')}</span>
+                <Activity className="w-3.5 h-3.5 shrink-0" />
+                <span>{t('notebook_btn')}</span>
               </button>
 
               {/* Reset Session */}
               <button
+                type="button"
                 onClick={handleReset}
-                className="p-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 rounded-xl transition-colors"
+                className="p-2 text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl transition-colors"
                 title={t('vcm_restart')}
               >
                 <RotateCcw className="w-4 h-4" />
@@ -652,13 +630,14 @@ export const AIConversation: React.FC = () => {
 
               {isComplete && (
                 <button
+                  type="button"
                   onClick={() => setPatientStep('documents')}
-                  className={`px-3.5 py-1.5 rounded-xl text-white font-bold text-xs flex items-center space-x-1 shadow-md ${
+                  className={`px-3 py-1.5 rounded-xl text-white font-bold text-xs flex items-center space-x-1 whitespace-nowrap shadow-md ${
                     isAyush ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-blue-600 hover:bg-blue-700'
                   }`}
                 >
                   <span>{t('step_documents')}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                 </button>
               )}
             </div>
@@ -681,7 +660,7 @@ export const AIConversation: React.FC = () => {
         )}
 
         {/* Message Stream */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-gradient-to-b from-slate-50/40 to-white dark:from-slate-900/40 dark:to-slate-900">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-6 space-y-4 sm:space-y-5 bg-gradient-to-b from-slate-50/40 to-white dark:from-slate-900/40 dark:to-slate-900">
           {messages.map((msg) => {
             const isAI = msg.sender === 'ai';
             const isSpeaking = activeSpeechId === msg.id;
@@ -690,32 +669,30 @@ export const AIConversation: React.FC = () => {
             return (
               <div
                 key={msg.id}
-                className={`flex items-start space-x-3.5 ${isAI ? 'justify-start' : 'justify-end'} group`}
+                className={`flex items-start gap-2 sm:gap-3.5 ${isAI ? 'justify-start' : 'justify-end'} group`}
               >
                 {isAI && (
-                  <div className={`w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 shadow-sm text-white ${
+                  <div className={`w-7 h-7 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 shadow-sm text-white ${
                     isAyush ? 'bg-emerald-600' : 'bg-blue-600'
                   }`}>
-                    <Bot className="w-5 h-5" />
+                    <Bot className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                 )}
 
-                <div className={`max-w-[88%] sm:max-w-[78%] rounded-3xl p-4 sm:p-5 shadow-sm transition-all ${
+                <div className={`max-w-[84%] sm:max-w-[78%] min-w-0 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-sm transition-all ${
                   isAI
                     ? 'bg-slate-100/90 dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700/80 rounded-tl-xs'
                     : `${isAyush ? 'bg-emerald-600 text-white' : 'bg-blue-600 text-white'} rounded-tr-xs shadow-md`
                 }`}>
-                  <div className="flex items-center justify-between space-x-2 mb-2 pb-1 border-b border-black/5 dark:border-white/5">
-                    <div className="flex items-center space-x-1.5">
-                      <span className={`text-[10px] font-extrabold uppercase tracking-wider ${isAI ? 'text-slate-500 dark:text-slate-400' : 'text-blue-100'}`}>
-                        {isAI ? (isAyush ? `🌿 ${t('ai_label_ayush')}` : `🩺 ${t('ai_label_allopathy')}`) : t('you_patient')}
-                      </span>
-                    </div>
+                  <div className="flex items-center justify-between gap-2 mb-1.5 pb-1 border-b border-black/5 dark:border-white/5">
+                    <span className={`text-[10px] font-extrabold uppercase tracking-wider truncate ${isAI ? 'text-slate-500 dark:text-slate-400' : 'text-blue-100'}`}>
+                      {isAI ? (isAyush ? `🌿 ${t('ai_label_ayush')}` : `🩺 ${t('ai_label_allopathy')}`) : t('you_patient')}
+                    </span>
 
-                    <div className="flex items-center space-x-2">
+                    <div className="flex items-center space-x-1.5 shrink-0">
                       {msg.inputType && msg.inputType !== 'text' && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-black/10 text-white font-medium">
-                          {msg.inputType === 'voice' ? '🎤 Voice' : '👆 Touch'}
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-black/15 text-white font-medium">
+                          {msg.inputType === 'voice' ? '🎤' : '👆'}
                         </span>
                       )}
                       <span className={`text-[10px] ${isAI ? 'text-slate-400 dark:text-slate-500' : 'text-blue-100'}`}>
@@ -724,7 +701,7 @@ export const AIConversation: React.FC = () => {
                     </div>
                   </div>
 
-                  <p className="text-sm sm:text-[15px] font-medium leading-relaxed whitespace-pre-wrap">
+                  <p className="text-sm sm:text-[15px] font-medium leading-relaxed whitespace-pre-wrap break-words">
                     {msg.text}
                   </p>
 
@@ -757,8 +734,8 @@ export const AIConversation: React.FC = () => {
                 </div>
 
                 {!isAI && (
-                  <div className="w-9 h-9 rounded-2xl bg-slate-800 text-white flex items-center justify-center shrink-0 shadow-sm">
-                    <User className="w-5 h-5" />
+                  <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-slate-800 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <User className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                 )}
               </div>
@@ -851,13 +828,13 @@ export const AIConversation: React.FC = () => {
           </div>
         )}
 
-        {/* Bottom Input Bar with Mic, Readout Toggle, and Medicine Selector */}
+        {/* Bottom Input Bar with Mic, Readout Toggle, Attach & Send */}
         {!isComplete && (
-          <div className="p-3.5 sm:p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
-            <div className="flex flex-col sm:flex-row items-center gap-2.5">
+          <div className="p-3 sm:p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2.5">
               
-              {/* Voice Microphone Controller & Auto-Speak Toggle */}
-              <div className="flex items-center space-x-1.5 shrink-0">
+              {/* Voice Microphone Controller, Auto-Speak & Upload */}
+              <div className="flex items-center gap-1.5 shrink-0">
                 <VoiceInput
                   compact
                   autoStartSignal={autoStartMicSignal}
@@ -874,54 +851,24 @@ export const AIConversation: React.FC = () => {
                     }
                     setAutoSpeakAI(!autoSpeakAI);
                   }}
-                  className={`p-3 rounded-2xl border text-xs font-bold transition-all flex items-center space-x-1 ${
+                  className={`p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border text-xs font-bold transition-all flex items-center ${
                     autoSpeakAI 
-                      ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-800 text-amber-700 dark:text-amber-300 shadow-2xs' 
+                      ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-800 text-amber-700 dark:text-amber-300' 
                       : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-400'
                   }`}
                   title={autoSpeakAI ? "Voice Auto-Readout is ON (Click to mute)" : "Voice Auto-Readout is OFF (Click to turn on)"}
                 >
-                  {autoSpeakAI ? <Volume2 className="w-5 h-5 text-amber-600" /> : <VolumeX className="w-5 h-5" />}
+                  {autoSpeakAI ? <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600" /> : <VolumeX className="w-4 h-4 sm:w-5 sm:h-5" />}
                 </button>
-
-                {/* Medicine Type Switcher beside Mic */}
-                <div className="flex items-center p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
-                  <button
-                    type="button"
-                    onClick={() => setMode('allopathy')}
-                    className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1 ${
-                      !isAyush 
-                        ? 'bg-blue-600 text-white shadow-xs' 
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
-                    }`}
-                    title={t('mode_allopathy')}
-                  >
-                    <Stethoscope className="w-3.5 h-3.5" />
-                    <span>{t('allopathy_short')}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMode('ayush')}
-                    className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1 ${
-                      isAyush 
-                        ? 'bg-emerald-600 text-white shadow-xs' 
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
-                    }`}
-                    title={t('mode_ayush')}
-                  >
-                    <Leaf className="w-3.5 h-3.5" />
-                    <span>{t('ayush_short')}</span>
-                  </button>
-                </div>
 
                 {/* Upload Report Button */}
                 <button
                   type="button"
                   onClick={() => setPatientStep('documents')}
-                  className="p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-2xl border border-slate-200 dark:border-slate-700 transition-colors"
+                  className="p-2.5 sm:p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl sm:rounded-2xl border border-slate-200 dark:border-slate-700 transition-colors"
                   title="Upload medical records / reports"
                 >
-                  <Paperclip className="w-5 h-5" />
+                  <Paperclip className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
               </div>
 
@@ -931,7 +878,7 @@ export const AIConversation: React.FC = () => {
                   e.preventDefault();
                   handleSendMessage(inputText, 'text');
                 }}
-                className="flex-1 w-full flex items-center space-x-2"
+                className="flex-1 min-w-0 flex items-center gap-1.5 sm:gap-2"
               >
                 <input
                   type="text"
@@ -939,16 +886,16 @@ export const AIConversation: React.FC = () => {
                   onChange={(e) => setInputText(e.target.value)}
                   placeholder={t('type_message_placeholder')}
                   disabled={loading}
-                  className="flex-1 px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-2xl text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-800 transition-all shadow-inner"
+                  className="flex-1 min-w-0 px-3.5 sm:px-4 py-2.5 sm:py-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl sm:rounded-2xl text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-800 transition-all shadow-inner"
                 />
                 <button
                   type="submit"
                   disabled={!inputText.trim() || loading}
-                  className={`p-3.5 rounded-2xl text-white shadow-md transition-all ${
+                  className={`p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl text-white shadow-md transition-all shrink-0 ${
                     isAyush ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-blue-600 hover:bg-blue-700'
                   } disabled:opacity-40 disabled:cursor-not-allowed`}
                 >
-                  <Send className="w-5 h-5" />
+                  <Send className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
               </form>
 
@@ -960,7 +907,7 @@ export const AIConversation: React.FC = () => {
 
       {/* Live Structured Clinical Notebook Drawer */}
       {showLiveSummary && (
-        <div className="w-full lg:w-80 bg-slate-50 dark:bg-slate-800/90 rounded-3xl border border-slate-200 dark:border-slate-700 p-5 shadow-lg flex flex-col justify-between shrink-0 animate-in slide-in-from-right-4 duration-300">
+        <div className="w-full lg:w-80 xl:w-[340px] lg:max-h-full overflow-y-auto bg-slate-50 dark:bg-slate-800/90 rounded-3xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-lg flex flex-col justify-between gap-4 shrink-0 animate-in slide-in-from-right-4 duration-300">
           <div>
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
               <div className="flex items-center space-x-2">

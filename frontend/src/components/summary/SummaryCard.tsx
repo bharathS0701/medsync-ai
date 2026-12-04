@@ -70,13 +70,13 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl space-y-6 transition-colors">
+    <div className="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl space-y-5 sm:space-y-6 transition-colors">
       
       {/* Header Banner with Disclaimer */}
       <div className="border-b border-slate-200 dark:border-slate-800 pb-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
           <div>
-            <div className="flex items-center space-x-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className={`text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
                 summary.mode === 'ayush' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300'
               }`}>
@@ -93,7 +93,7 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({
                 </span>
               )}
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight mt-1">
+            <h2 className="text-lg sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight mt-1.5">
               {t('summary_title')}
             </h2>
           </div>
@@ -132,22 +132,22 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({
       </div>
 
       {/* Patient & Encounter Demographics Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs">
-        <div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 p-3.5 sm:p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs">
+        <div className="min-w-0">
           <span className="text-slate-400 font-semibold">{t('patient_name')}</span>
-          <p className="font-bold text-slate-900 dark:text-white text-sm">{summary.patientName}</p>
+          <p className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm break-words">{summary.patientName}</p>
         </div>
-        <div>
+        <div className="min-w-0">
           <span className="text-slate-400 font-semibold">Patient / ABHA ID</span>
-          <p className="font-bold text-slate-900 dark:text-white text-sm">{summary.abhaNumber}</p>
+          <p className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm break-words">{summary.abhaNumber}</p>
         </div>
-        <div>
+        <div className="min-w-0">
           <span className="text-slate-400 font-semibold">Encounter / Token</span>
-          <p className="font-bold text-slate-900 dark:text-white text-sm">{summary.encounterId} (Token 247)</p>
+          <p className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm break-words">{summary.encounterId} (Token 247)</p>
         </div>
-        <div>
+        <div className="min-w-0">
           <span className="text-slate-400 font-semibold">Intake Timestamp</span>
-          <p className="font-bold text-slate-900 dark:text-white text-sm">{new Date(summary.generatedAt).toLocaleDateString()}</p>
+          <p className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm break-words">{new Date(summary.generatedAt).toLocaleDateString()}</p>
         </div>
       </div>
 

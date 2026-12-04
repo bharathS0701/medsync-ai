@@ -163,32 +163,33 @@ export const DoctorDashboard: React.FC = () => {
   }
 
   return (
-    <div className="max-w-[96rem] mx-auto px-2 sm:px-4 space-y-6">
+    <div className="w-full space-y-5 sm:space-y-6">
       
       {/* Doctor Top Header Banner */}
-      <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-colors">
-        <div className="flex items-center space-x-3.5">
-          <div className={`p-3 rounded-2xl text-white shadow-md ${isAyush ? 'bg-emerald-600' : 'bg-blue-600'}`}>
+      <div className="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-colors">
+        <div className="flex items-center space-x-3.5 min-w-0">
+          <div className={`p-3 rounded-2xl text-white shadow-md shrink-0 ${isAyush ? 'bg-emerald-600' : 'bg-blue-600'}`}>
             <Stethoscope className="w-6 h-6" />
           </div>
-          <div>
-            <div className="flex items-center space-x-2">
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-lg sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">
                 {doctor?.name || 'Dr. Rajesh Sharma, MD'}
               </h2>
-              <span className={`text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full ${themeClasses.badgeBg} ${themeClasses.badgeText}`}>
+              <span className={`text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full whitespace-nowrap ${themeClasses.badgeBg} ${themeClasses.badgeText}`}>
                 {doctor?.department || 'General Medicine'}
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium truncate">
               {doctor?.hospital || 'Max Super Speciality Hospital'} • OPD Consultation Room 04
             </p>
           </div>
         </div>
 
         {/* Quick Encounter Status */}
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center space-x-2.5 self-end sm:self-center shrink-0">
           <button
+            type="button"
             onClick={fetchEncounterBundle}
             className="p-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl text-slate-600 dark:text-slate-300 transition-colors"
             title="Refresh Queue"
@@ -197,8 +198,9 @@ export const DoctorDashboard: React.FC = () => {
           </button>
           {summary && isApproved && (
             <button
+              type="button"
               onClick={() => setShowPrintModal(true)}
-              className="inline-flex items-center space-x-1.5 px-4 py-2.5 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-bold rounded-xl shadow-sm transition-all"
+              className="inline-flex items-center space-x-1.5 px-4 py-2.5 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-bold rounded-xl shadow-sm transition-all whitespace-nowrap"
             >
               <Printer className="w-4 h-4" />
               <span>Print Intake</span>
@@ -207,11 +209,11 @@ export const DoctorDashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* 3-Column Hospital Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      {/* Responsive Hospital Grid: 1 col mobile -> 4+8 col laptop (lg) -> 3+6+3 col desktop (xl) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 xl:gap-6 items-start">
         
-        {/* Left Column (3 cols): Encounter / Patient Queue */}
-        <div className="lg:col-span-3 bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 transition-colors">
+        {/* Left Column: Encounter / Patient Queue */}
+        <div className="lg:col-span-4 xl:col-span-3 bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 transition-colors">
           <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
             <div>
               <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
@@ -219,12 +221,12 @@ export const DoctorDashboard: React.FC = () => {
               </h3>
               <p className="text-[11px] text-slate-400 dark:text-slate-500 font-medium">{t('doctor_queue_sub')}</p>
             </div>
-            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 whitespace-nowrap">
               {encounters.length} Active
             </span>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="flex lg:flex-col gap-2.5 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0 no-scrollbar">
             {encounters.map((enc) => {
               const isSelected = enc.encounterId === selectedEncounterId;
               const encApproved = enc.accessStatus === 'APPROVED';
@@ -236,7 +238,7 @@ export const DoctorDashboard: React.FC = () => {
                     setSelectedEncounterId(enc.encounterId);
                     setSelectedEncounter(enc);
                   }}
-                  className={`p-3.5 rounded-2xl border transition-all cursor-pointer select-none ${
+                  className={`min-w-[230px] sm:min-w-[260px] lg:min-w-0 p-3.5 rounded-2xl border transition-all cursor-pointer select-none ${
                     isSelected
                       ? `${isAyush ? 'bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-400 dark:border-emerald-700 ring-2 ring-emerald-500/20' : 'bg-blue-50/70 dark:bg-blue-950/40 border-blue-400 dark:border-blue-700 ring-2 ring-blue-500/20'} shadow-sm`
                       : 'bg-slate-50/70 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:bg-slate-100/70 dark:hover:bg-slate-800'
@@ -273,8 +275,8 @@ export const DoctorDashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Center Column (6 cols): Clinical Intake Summary & Access Control */}
-        <div className="lg:col-span-6 space-y-6">
+        {/* Center Column: Clinical Intake Summary & Access Control */}
+        <div className="lg:col-span-8 xl:col-span-6 space-y-6">
           
           {/* Access Request Status Control Card */}
           <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
@@ -356,7 +358,7 @@ export const DoctorDashboard: React.FC = () => {
             </div>
           ) : (
             /* Protected Locked Placeholder */
-            <div className="bg-white dark:bg-slate-900 rounded-3xl p-12 border border-slate-200 dark:border-slate-800 text-center space-y-4 shadow-sm">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-12 border border-slate-200 dark:border-slate-800 text-center space-y-4 shadow-sm">
               <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center mx-auto">
                 <Lock className="w-8 h-8" />
               </div>
@@ -381,8 +383,8 @@ export const DoctorDashboard: React.FC = () => {
 
         </div>
 
-        {/* Right Column (3 cols): Uploaded Documents & ABDM Longitudinal Records */}
-        <div className="lg:col-span-3 space-y-6">
+        {/* Right Column: Uploaded Documents & ABDM Longitudinal Records */}
+        <div className="lg:col-span-12 xl:col-span-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 gap-5 sm:gap-6">
           
           {/* Uploaded Documents & OCR Extract Box */}
           <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">

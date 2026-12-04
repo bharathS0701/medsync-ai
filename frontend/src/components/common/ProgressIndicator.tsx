@@ -25,9 +25,29 @@ export const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({ currentSte
 
   const currentIndex = STEPS.findIndex(s => s.key === currentStep);
 
+  const activeStep = STEPS[currentIndex] || STEPS[0];
+  const progressPct = Math.round(((currentIndex + 1) / STEPS.length) * 100);
+
   return (
-    <div className="w-full bg-white dark:bg-slate-900 rounded-2xl p-3 sm:p-4 border border-slate-200 dark:border-slate-800 shadow-sm mb-6 transition-colors">
-      <div className="flex items-center justify-between overflow-x-auto no-scrollbar py-1">
+    <div className="w-full bg-white dark:bg-slate-900 rounded-2xl p-3 sm:p-4 border border-slate-200 dark:border-slate-800 shadow-sm mb-4 sm:mb-6 transition-colors">
+      {/* Compact Mobile Progress Bar Header */}
+      <div className="flex items-center justify-between mb-2 md:hidden">
+        <span className="text-xs font-extrabold text-slate-800 dark:text-slate-100">
+          Step {currentIndex + 1} of {STEPS.length}: {t(activeStep.labelKey) || activeStep.labelFallback}
+        </span>
+        <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+          {progressPct}%
+        </span>
+      </div>
+      <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-2.5 md:hidden">
+        <div
+          className={`h-full rounded-full transition-all duration-300 ${isAyush ? 'bg-emerald-600' : 'bg-blue-600'}`}
+          style={{ width: `${progressPct}%` }}
+        />
+      </div>
+
+      {/* Step Pills Row */}
+      <div className="flex items-center justify-start md:justify-between overflow-x-auto no-scrollbar py-0.5 gap-1.5 md:gap-1">
         {STEPS.map((step, idx) => {
           const isCompleted = idx < currentIndex;
           const isCurrent = idx === currentIndex;
@@ -35,41 +55,41 @@ export const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({ currentSte
 
           return (
             <React.Fragment key={step.key}>
-              <div
+              <button
+                type="button"
+                disabled={!isCompleted}
                 onClick={() => isCompleted && onStepClick && onStepClick(step.key)}
-                className={`flex items-center space-x-2 px-2.5 sm:px-3 py-1.5 rounded-xl transition-all select-none shrink-0 ${
+                className={`flex items-center space-x-2 px-2.5 py-1.5 rounded-xl transition-all select-none shrink-0 ${
                   isCurrent
                     ? `${isAyush ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 ring-2 ring-emerald-500' : 'bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 ring-2 ring-blue-500'} font-bold`
                     : isCompleted
                     ? 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer font-medium'
-                    : 'text-slate-400 dark:text-slate-500 font-normal opacity-60'
+                    : 'text-slate-400 dark:text-slate-500 font-normal opacity-60 cursor-default'
                 }`}
               >
                 <div
-                  className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold transition-colors ${
-                    isCompleted
-                      ? `${isAyush ? 'bg-emerald-600 text-white' : 'bg-blue-600 text-white'}`
-                      : isCurrent
+                  className={`w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 transition-colors ${
+                    isCompleted || isCurrent
                       ? `${isAyush ? 'bg-emerald-600 text-white' : 'bg-blue-600 text-white'}`
                       : 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                   }`}
                 >
-                  {isCompleted ? <Check className="w-4 h-4" /> : <StepIcon className="w-4 h-4" />}
+                  {isCompleted ? <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <StepIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
                 </div>
 
                 <div className="flex flex-col text-left">
-                  <span className="text-[10px] uppercase tracking-wider text-slate-400 dark:text-slate-500 font-semibold leading-tight">
+                  <span className="text-[9px] uppercase tracking-wider text-slate-400 dark:text-slate-500 font-semibold leading-tight">
                     0{idx + 1}
                   </span>
-                  <span className="text-xs sm:text-sm whitespace-nowrap">
+                  <span className="text-xs whitespace-nowrap">
                     {t(step.labelKey) || step.labelFallback}
                   </span>
                 </div>
-              </div>
+              </button>
 
               {idx < STEPS.length - 1 && (
                 <div
-                  className={`h-0.5 w-4 sm:w-8 shrink-0 rounded-full mx-1 transition-colors ${
+                  className={`hidden xl:block h-0.5 flex-1 min-w-[10px] rounded-full mx-0.5 transition-colors ${
                     idx < currentIndex
                       ? `${isAyush ? 'bg-emerald-500' : 'bg-blue-500'}`
                       : 'bg-slate-200 dark:bg-slate-700'

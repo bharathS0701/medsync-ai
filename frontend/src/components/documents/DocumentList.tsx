@@ -34,22 +34,22 @@ export const DocumentList: React.FC<DocumentListProps> = ({
         return (
           <div
             key={doc.documentId}
-            className="flex items-center justify-between p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all"
+            className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm hover:border-slate-300 dark:hover:border-slate-700 transition-all"
           >
-            <div className="flex items-center space-x-3.5 min-w-0">
+            <div className="flex items-start sm:items-center space-x-3 min-w-0">
               <div className={`p-2.5 rounded-xl shrink-0 ${isAyush ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400' : 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400'}`}>
                 {isScan ? <FileImage className="w-5 h-5" /> : <FileText className="w-5 h-5" />}
               </div>
-              <div className="min-w-0">
-                <div className="flex items-center space-x-2">
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate max-w-full">
                     {doc.fileName}
                   </h4>
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 shrink-0">
                     {t('ocr_status_completed')}
                   </span>
                 </div>
-                <div className="flex items-center space-x-3 mt-1 text-xs text-slate-500 dark:text-slate-400 font-medium">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 text-xs text-slate-500 dark:text-slate-400 font-medium">
                   <span className="capitalize">{doc.fileType.replace('_', ' ')}</span>
                   <span>•</span>
                   <span>{new Date(doc.uploadedAt).toLocaleDateString()}</span>
@@ -69,7 +69,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center space-x-2 shrink-0 ml-3">
+            <div className="flex items-center justify-end space-x-2 shrink-0 sm:ml-3">
               <button
                 type="button"
                 onClick={() => onSelectDocument(doc)}

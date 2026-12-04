@@ -93,7 +93,7 @@ export const VoiceInput: React.FC<VoiceInputProps> = ({
           type="button"
           disabled={disabled}
           onClick={micState === 'listening' ? stopVoice : startVoice}
-          className={`relative p-3 rounded-2xl flex items-center justify-center shadow-sm transition-all transform active:scale-95 ${
+          className={`relative p-2.5 sm:p-3 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-sm transition-all transform active:scale-95 ${
             micState === 'listening'
               ? 'bg-red-500 text-white ring-2 ring-red-200'
               : micState === 'processing'

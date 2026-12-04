@@ -155,32 +155,33 @@ export const PatientWaitingRoom: React.FC = () => {
 
       {/* Access Status Card if Approved / Denied */}
       {accessStatus?.status === 'APPROVED' && (
-        <div className="p-4 sm:p-5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-3xl flex items-center justify-between">
+        <div className="p-4 sm:p-5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-3xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center space-x-3">
-            <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+            <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <div>
               <p className="text-sm font-bold text-emerald-950 dark:text-emerald-200">{t('access_granted_msg')}</p>
               <p className="text-xs text-emerald-700 dark:text-emerald-300">Dr. Rajesh Sharma is reviewing your structured intake.</p>
             </div>
           </div>
-          <span className="text-xs font-bold text-emerald-800 dark:text-emerald-200 bg-emerald-200 dark:bg-emerald-900 px-3 py-1 rounded-full">
+          <span className="text-xs font-bold text-emerald-800 dark:text-emerald-200 bg-emerald-200 dark:bg-emerald-900 px-3 py-1 rounded-full shrink-0">
             Active
           </span>
         </div>
       )}
 
       {accessStatus?.status === 'DENIED' && (
-        <div className="p-4 sm:p-5 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-3xl flex items-center justify-between">
+        <div className="p-4 sm:p-5 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-3xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center space-x-3">
-            <XCircle className="w-6 h-6 text-red-600 dark:text-red-400" />
+            <XCircle className="w-6 h-6 text-red-600 dark:text-red-400 shrink-0" />
             <div>
               <p className="text-sm font-bold text-red-950 dark:text-red-200">{t('access_denied_msg')}</p>
               <p className="text-xs text-red-700 dark:text-red-300">Doctor cannot view your intake summary without permission.</p>
             </div>
           </div>
           <button
+            type="button"
             onClick={() => handleRespondAccess(true)}
-            className="text-xs font-bold text-red-800 dark:text-red-200 bg-white dark:bg-slate-800 border border-red-300 dark:border-red-700 px-3 py-1.5 rounded-xl hover:bg-red-100 dark:hover:bg-red-900/50"
+            className="text-xs font-bold text-red-800 dark:text-red-200 bg-white dark:bg-slate-800 border border-red-300 dark:border-red-700 px-3.5 py-1.5 rounded-xl hover:bg-red-100 dark:hover:bg-red-900/50 shrink-0"
           >
             Allow Now
           </button>
@@ -188,34 +189,37 @@ export const PatientWaitingRoom: React.FC = () => {
       )}
 
       {/* Actions: View Summary, Print PDF, Revoke */}
-      <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h4 className="text-sm font-bold text-slate-900 dark:text-white">Your Intake Records</h4>
           <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Download a copy or review your structured answers.</p>
         </div>
 
-        <div className="flex items-center space-x-2 w-full sm:w-auto">
+        <div className="flex flex-wrap items-center justify-stretch sm:justify-end gap-2 w-full sm:w-auto">
           {summary && (
             <button
+              type="button"
               onClick={() => setShowPrintView(true)}
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center space-x-1.5 px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold rounded-xl transition-all border border-slate-200 dark:border-slate-700"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center space-x-1.5 px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold whitespace-nowrap rounded-xl transition-all border border-slate-200 dark:border-slate-700"
             >
-              <Printer className="w-4 h-4 text-slate-600 dark:text-slate-400" />
+              <Printer className="w-4 h-4 text-slate-600 dark:text-slate-400 shrink-0" />
               <span>{t('print_save_pdf')}</span>
             </button>
           )}
 
           <button
+            type="button"
             onClick={() => setPatientStep('summary')}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center space-x-1.5 px-4 py-2.5 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-800 dark:text-blue-300 text-xs font-bold rounded-xl transition-all border border-blue-200 dark:border-blue-800"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center space-x-1.5 px-4 py-2.5 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-800 dark:text-blue-300 text-xs font-bold whitespace-nowrap rounded-xl transition-all border border-blue-200 dark:border-blue-800"
           >
-            <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+            <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
             <span>View Summary</span>
           </button>
 
           <button
+            type="button"
             onClick={handleRevoke}
-            className="px-3 py-2.5 text-xs text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 rounded-xl font-semibold transition-colors"
+            className="w-full sm:w-auto px-3 py-2.5 text-xs text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 rounded-xl font-semibold whitespace-nowrap transition-colors text-center"
             title="Revoke Consent"
           >
             Revoke Consent

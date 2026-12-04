@@ -119,7 +119,7 @@ export const PrintableSummary: React.FC<PrintableSummaryProps> = ({ summary, onB
     <div className="max-w-4xl mx-auto space-y-6">
       
       {/* Print Control Toolbar (Hidden during browser print) */}
-      <div className="flex items-center justify-between p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print:hidden transition-colors">
+      <div className="flex flex-wrap items-center justify-between gap-2 p-3.5 sm:p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print:hidden transition-colors">
         {onBack && (
           <button
             type="button"
@@ -131,11 +131,11 @@ export const PrintableSummary: React.FC<PrintableSummaryProps> = ({ summary, onB
           </button>
         )}
 
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center gap-2 ml-auto">
           <button
             type="button"
             onClick={handleDownloadPdf}
-            className="inline-flex items-center space-x-1.5 px-4 py-2 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-bold rounded-xl shadow-sm transition-all"
+            className="inline-flex items-center space-x-1.5 px-3.5 sm:px-4 py-2 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-bold rounded-xl shadow-sm transition-all"
           >
             <Download className="w-4 h-4" />
             <span>Download PDF</span>
@@ -144,7 +144,7 @@ export const PrintableSummary: React.FC<PrintableSummaryProps> = ({ summary, onB
           <button
             type="button"
             onClick={handlePrint}
-            className={`inline-flex items-center space-x-1.5 px-4 py-2 text-white text-xs font-bold rounded-xl shadow-md transition-all ${
+            className={`inline-flex items-center space-x-1.5 px-3.5 sm:px-4 py-2 text-white text-xs font-bold rounded-xl shadow-md transition-all ${
               isAyush ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-blue-600 hover:bg-blue-700'
             }`}
           >
@@ -155,10 +155,10 @@ export const PrintableSummary: React.FC<PrintableSummaryProps> = ({ summary, onB
       </div>
 
       {/* Printable Sheet (A4 Styled Document) */}
-      <div className="bg-white p-8 sm:p-12 rounded-3xl border border-slate-200 shadow-xl print:shadow-none print:border-none print:p-0 text-slate-900 font-sans space-y-6">
+      <div className="bg-white p-4 sm:p-8 md:p-12 rounded-3xl border border-slate-200 shadow-xl print:shadow-none print:border-none print:p-0 text-slate-900 font-sans space-y-6 overflow-x-auto">
         
         {/* Hospital Brand Header */}
-        <div className="flex items-start justify-between border-b-2 border-slate-900 pb-4">
+        <div className="flex flex-col sm:flex-row items-start justify-between gap-3 border-b-2 border-slate-900 pb-4">
           <div>
             <div className="flex items-center space-x-2">
               <span className="text-2xl font-black tracking-tight text-slate-900">

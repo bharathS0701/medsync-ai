@@ -40,10 +40,10 @@ export const AbhaVerification: React.FC = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-xl transition-colors">
+    <div className="max-w-2xl mx-auto bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-xl transition-colors">
       
       {/* Header */}
-      <div className="text-center mb-8">
+      <div className="text-center mb-6 sm:mb-8">
         <div className={`inline-flex p-3 rounded-2xl ${themeClasses.badgeBg} ${themeClasses.primaryText} mb-4 shadow-sm`}>
           <UserCheck className="w-8 h-8" />
         </div>
@@ -56,8 +56,8 @@ export const AbhaVerification: React.FC = () => {
       </div>
 
       {/* Sandbox Demo Quick Preset Bar */}
-      <div className="mb-6 p-3.5 bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-2xl flex items-center justify-between">
-        <div className="flex items-center space-x-2.5">
+      <div className="mb-6 p-3.5 bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-2xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        <div className="flex items-center space-x-2.5 min-w-0">
           <Sparkles className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0" />
           <span className="text-xs font-semibold text-amber-900 dark:text-amber-200">
             {t('demo_hint')}
@@ -69,7 +69,7 @@ export const AbhaVerification: React.FC = () => {
             setAbhaInput('DEMO-ABHA-1045');
             handleVerify();
           }}
-          className="text-xs font-bold text-amber-800 dark:text-amber-200 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 shadow-xs hover:bg-amber-100 dark:hover:bg-slate-700 transition-colors"
+          className="text-xs font-bold text-amber-800 dark:text-amber-200 bg-white dark:bg-slate-800 px-3.5 py-2 sm:py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 shadow-sm hover:bg-amber-100 dark:hover:bg-slate-700 transition-colors shrink-0 whitespace-nowrap text-center"
         >
           Autofill Demo
         </button>
@@ -81,18 +81,18 @@ export const AbhaVerification: React.FC = () => {
           <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
             ABHA Number / ABHA Address / Mobile
           </label>
-          <div className="relative">
+          <div className="flex flex-col sm:flex-row gap-2.5">
             <input
               type="text"
               value={abhaInput}
               onChange={(e) => setAbhaInput(e.target.value)}
               placeholder={t('abha_placeholder')}
-              className="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-2xl text-slate-900 dark:text-white text-base font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-800 transition-all shadow-inner"
+              className="flex-1 min-w-0 px-4 py-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-2xl text-slate-900 dark:text-white text-sm sm:text-base font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-800 transition-all shadow-inner"
             />
             <button
               type="submit"
               disabled={loading}
-              className={`absolute right-2 top-2 bottom-2 px-5 rounded-xl font-bold text-xs sm:text-sm text-white shadow-md transition-all ${
+              className={`w-full sm:w-auto px-6 py-3.5 rounded-2xl font-bold text-sm text-white shadow-md transition-all shrink-0 whitespace-nowrap ${
                 isAyush ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-blue-600 hover:bg-blue-700'
               } disabled:opacity-50`}
             >
@@ -110,8 +110,8 @@ export const AbhaVerification: React.FC = () => {
 
       {/* Verified Patient Card */}
       {verifiedPatient && (
-        <div className="mt-8 p-5 sm:p-6 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 animate-in fade-in slide-in-from-bottom-2 duration-200">
-          <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200 dark:border-slate-700">
+        <div className="mt-8 p-4 sm:p-6 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 animate-in fade-in slide-in-from-bottom-2 duration-200">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200 dark:border-slate-700">
             <div className="flex items-center space-x-2">
               <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
               <span className="text-sm font-bold text-slate-900 dark:text-white">

@@ -90,17 +90,17 @@ export const DocumentUploader: React.FC<DocumentUploaderProps> = ({ onDocumentUp
       </div>
 
       {/* Quick Demo Upload Shortcuts */}
-      <div className="mb-6 p-3.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="mb-6 p-3.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-2xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="flex items-center space-x-2">
           <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
           <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Quick Test Samples:</span>
         </div>
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             disabled={uploading}
             onClick={() => handleDemoUpload('DrLalPathLabs_Blood_Report_2026.pdf', 'lab_report')}
-            className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-xs transition-colors"
+            className="flex-1 sm:flex-initial text-xs font-semibold px-3 py-2 sm:py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-sm transition-colors text-center"
           >
             📄 Demo Lab Report (CBC/Amylase)
           </button>
@@ -108,7 +108,7 @@ export const DocumentUploader: React.FC<DocumentUploaderProps> = ({ onDocumentUp
             type="button"
             disabled={uploading}
             onClick={() => handleDemoUpload('MaxHospital_Prescription_2025.pdf', 'prescription')}
-            className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-xs transition-colors"
+            className="flex-1 sm:flex-initial text-xs font-semibold px-3 py-2 sm:py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-sm transition-colors text-center"
           >
             💊 Demo Prescription (Pantoprazole)
           </button>

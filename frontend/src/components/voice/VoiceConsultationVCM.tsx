@@ -433,48 +433,48 @@ Aggravating Factors: ${Array.isArray(clinicalState.aggravatingFactors) ? clinica
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden p-4 sm:p-7 transition-colors">
+    <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden p-3.5 sm:p-6 transition-colors">
 
       {/* LEFT COLUMN: VCM Animated Neural Stage (7 cols) */}
-      <div className="lg:col-span-7 bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-6 flex flex-col justify-between items-center relative min-h-[540px] shadow-inner transition-colors">
+      <div className="lg:col-span-7 bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800/80 p-4 sm:p-6 flex flex-col justify-between items-center relative min-h-[380px] lg:min-h-[540px] shadow-inner transition-colors">
 
         {/* Top Header Pill */}
         <div className="w-full flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center space-x-2.5">
-            <div className={`w-3 h-3 rounded-full ${sessionActive ? 'bg-emerald-500 dark:bg-emerald-400 animate-ping' : 'bg-slate-400 dark:bg-slate-600'}`} />
-            <span className="font-mono text-xs text-slate-600 dark:text-slate-400 font-bold uppercase tracking-wider">
+          <div className="flex items-center space-x-2">
+            <div className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full shrink-0 ${sessionActive ? 'bg-emerald-500 dark:bg-emerald-400 animate-ping' : 'bg-slate-400 dark:bg-slate-600'}`} />
+            <span className="font-mono text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 font-bold uppercase tracking-wider">
               {sessionActive ? (isAyush ? '🌿 AYUSH Voice Active' : '🩺 Allopathy Voice Active') : 'Ready for Voice Intake'}
             </span>
           </div>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             {/* Gemini LLM Status / Key Configurator */}
             <button
               type="button"
               onClick={() => setShowKeyInput(!showKeyInput)}
-              className={`px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-all flex items-center space-x-1 ${
+              className={`px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-all flex items-center space-x-1 whitespace-nowrap ${
                 geminiConnected
                   ? 'bg-blue-50 dark:bg-blue-950/60 border-blue-200 dark:border-blue-700 text-blue-700 dark:text-blue-300'
                   : 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-800/70 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50'
               }`}
               title="Configure Google Gemini API Key on Backend"
             >
-              <Key className="w-3 h-3" />
-              <span>{geminiConnected ? 'Gemini LLM Live' : 'Clinical NLP (Add Gemini Key)'}</span>
+              <Key className="w-3 h-3 shrink-0" />
+              <span>{geminiConnected ? 'Gemini LLM Live' : 'Clinical NLP (Add Key)'}</span>
             </button>
 
             {/* Auto Mic Toggle */}
             <button
               type="button"
               onClick={() => setAutoMicOn(!autoMicOn)}
-              className={`px-3 py-1 rounded-xl text-[11px] font-bold border transition-all flex items-center space-x-1.5 ${
+              className={`px-2.5 sm:px-3 py-1 rounded-xl text-[11px] font-bold border transition-all flex items-center space-x-1 whitespace-nowrap ${
                 autoMicOn
                   ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300'
                   : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400'
               }`}
               title="Automatically turn ON microphone after assistant finishes speaking"
             >
-              <Mic className="w-3.5 h-3.5" />
+              <Mic className="w-3.5 h-3.5 shrink-0" />
               <span>Auto-Mic: {autoMicOn ? 'ON' : 'OFF'}</span>
             </button>
           </div>
@@ -482,17 +482,17 @@ Aggravating Factors: ${Array.isArray(clinicalState.aggravatingFactors) ? clinica
 
         {/* Optional Backend Gemini Key Popover */}
         {showKeyInput && (
-          <form onSubmit={handleSaveGeminiKey} className="w-full mt-3 p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-2 shadow-sm">
+          <form onSubmit={handleSaveGeminiKey} className="w-full mt-3 p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shadow-sm">
             <input
               type="password"
               value={apiKeyInput}
               onChange={(e) => setApiKeyInput(e.target.value)}
               placeholder="Paste Google Gemini API Key (saved on backend only)..."
-              className="flex-1 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+              className="flex-1 min-w-0 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 sm:py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
             />
             <button
               type="submit"
-              className="px-3 py-1.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs"
+              className="w-full sm:w-auto px-4 py-2 sm:py-1.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs shrink-0"
             >
               Save
             </button>

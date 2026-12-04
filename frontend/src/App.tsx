@@ -83,24 +83,26 @@ export const AppContent: React.FC = () => {
   }, [patientStep, mode, language]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen flex flex-col overflow-x-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
       
       {/* Universal Header */}
       <Header />
 
       {/* Main App Body */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <main className={`flex-1 w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 ${
+        currentView === 'doctor_portal' ? 'max-w-[92rem]' : 'max-w-7xl'
+      }`}>
         
         {/* VIEW 1: LANDING PAGE */}
         {currentView === 'landing' && (
-          <div className="space-y-12 sm:space-y-16">
+          <div className="space-y-8 sm:space-y-12">
             
             {/* Hero Section */}
-            <div className="text-center max-w-3xl mx-auto space-y-6 pt-4 sm:pt-8">
+            <div className="text-center max-w-3xl mx-auto space-y-5 sm:space-y-6 pt-2 sm:pt-6">
               
-              <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xs">
-                <Sparkles className="w-4 h-4 text-amber-500" />
-                <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm max-w-full">
+                <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
+                <span className="text-[11px] sm:text-xs font-bold text-slate-700 dark:text-slate-200">
                   AI-Powered Pre-Consultation Intake for Indian Healthcare
                 </span>
               </div>
@@ -109,59 +111,59 @@ export const AppContent: React.FC = () => {
                 MED<span className={themeClasses.primaryText}>SYNC</span>
               </h1>
 
-              <p className="text-xl sm:text-2xl font-bold text-slate-700 dark:text-slate-200">
+              <p className="text-lg sm:text-2xl font-bold text-slate-700 dark:text-slate-200 px-2">
                 "{t('app_tagline')}"
               </p>
 
-              <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-medium max-w-2xl mx-auto leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-medium max-w-2xl mx-auto leading-relaxed px-2">
                 {t('hero_subtitle')}
               </p>
 
               {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-1 sm:pt-2 max-w-md sm:max-w-none mx-auto">
                 <button
                   type="button"
                   onClick={() => {
                     setCurrentView('patient_flow');
                     setPatientStep('identify');
                   }}
-                  className={`w-full sm:w-auto px-8 py-4 rounded-2xl text-white font-extrabold text-base shadow-xl flex items-center justify-center space-x-2 transition-all duration-300 transform hover:-translate-y-0.5 ${
+                  className={`w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl text-white font-extrabold text-sm sm:text-base shadow-xl flex items-center justify-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 ${
                     isAyush ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-200 dark:shadow-emerald-950/60' : 'bg-blue-600 hover:bg-blue-700 shadow-blue-200 dark:shadow-blue-950/60'
                   }`}
                 >
                   <span>{t('start_intake')}</span>
-                  <ArrowRight className="w-5 h-5" />
+                  <ArrowRight className="w-5 h-5 shrink-0" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setCurrentView('doctor_portal')}
-                  className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-base shadow-md transition-all flex items-center justify-center space-x-2"
+                  className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2"
                 >
-                  <Stethoscope className="w-5 h-5 text-slate-600 dark:text-slate-400" />
+                  <Stethoscope className="w-5 h-5 text-slate-600 dark:text-slate-400 shrink-0" />
                   <span>{t('doctor_login_btn')}</span>
                 </button>
               </div>
 
               {/* 1-Click Interactive Hackathon Demo Launcher */}
-              <div className="pt-2">
+              <div className="pt-1">
                 <button
                   type="button"
                   onClick={launchDemoScenario}
-                  className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-2xl bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-xs sm:text-sm font-bold shadow-xs transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-2xl bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-xs sm:text-sm font-bold shadow-sm transition-colors max-w-full text-center"
                 >
-                  <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                  <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                   <span>Interactive Test: Launch Stomach Pain (3 Days) Intake Demo</span>
-                  <ChevronRight className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                  <ChevronRight className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                 </button>
               </div>
 
             </div>
 
             {/* 3 Core Pillars */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 max-w-5xl mx-auto">
               
-              <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-md space-y-3 hover:shadow-lg transition-all">
+              <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-md space-y-3 hover:shadow-lg transition-all">
                 <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${
                   isAyush ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400' : 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400'
                 }`}>
@@ -175,7 +177,7 @@ export const AppContent: React.FC = () => {
                 </p>
               </div>
 
-              <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-md space-y-3 hover:shadow-lg transition-all">
+              <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-md space-y-3 hover:shadow-lg transition-all">
                 <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${
                   isAyush ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400' : 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400'
                 }`}>
@@ -189,7 +191,7 @@ export const AppContent: React.FC = () => {
                 </p>
               </div>
 
-              <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-md space-y-3 hover:shadow-lg transition-all">
+              <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-md space-y-3 hover:shadow-lg transition-all">
                 <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${
                   isAyush ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400' : 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400'
                 }`}>
@@ -206,17 +208,17 @@ export const AppContent: React.FC = () => {
             </div>
 
             {/* Medical Modes Explainer Bar */}
-            <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
               <div className="space-y-1 text-center md:text-left">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Two Dedicated Clinical Modes</span>
                 <h4 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Modern Medicine (Allopathy) & AYUSH Ontologies</h4>
                 <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Switch seamlessly with adapted color palettes, questions, and parameters (Prakriti, Agni, Koshtha).</p>
               </div>
-              <div className="flex items-center space-x-3 shrink-0">
-                <span className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+              <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+                <span className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800 whitespace-nowrap">
                   🩺 Modern Medicine
                 </span>
-                <span className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                <span className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 whitespace-nowrap">
                   🌿 AYUSH Systems
                 </span>
               </div>
@@ -253,26 +255,28 @@ export const AppContent: React.FC = () => {
                   }}
                 />
 
-                <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+                <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
                     <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                       Uploaded Documents ({documents.length})
                     </h3>
-                    <div className="flex items-center space-x-2">
+                    <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
                       <button
+                        type="button"
                         onClick={() => setPatientStep('records')}
-                        className="px-4 py-2 rounded-xl text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-xs transition-colors"
+                        className="flex-1 sm:flex-initial px-4 py-2.5 sm:py-2 rounded-xl text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-xs whitespace-nowrap transition-colors"
                       >
                         <span>View All My Records</span>
                       </button>
                       <button
+                        type="button"
                         onClick={() => setPatientStep('summary')}
-                        className={`px-5 py-2 rounded-xl text-white font-bold text-xs sm:text-sm flex items-center space-x-1.5 shadow-md ${
+                        className={`flex-1 sm:flex-initial px-5 py-2.5 sm:py-2 rounded-xl text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 whitespace-nowrap shadow-md ${
                           isAyush ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-blue-600 hover:bg-blue-700'
                         }`}
                       >
                         <span>Proceed to Summary</span>
-                        <ArrowRight className="w-4 h-4" />
+                        <ArrowRight className="w-4 h-4 shrink-0" />
                       </button>
                     </div>
                   </div>

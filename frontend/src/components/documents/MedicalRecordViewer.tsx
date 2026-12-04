@@ -26,31 +26,31 @@ export const MedicalRecordViewer: React.FC<MedicalRecordViewerProps> = ({ docume
       <div className="bg-white dark:bg-slate-900 w-full max-w-5xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh] animate-in fade-in zoom-in-95 duration-200">
         
         {/* Header */}
-        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80">
-          <div className="flex items-center space-x-3">
-            <div className={`p-2.5 rounded-2xl text-white shadow-md ${isAyush ? 'bg-emerald-600' : 'bg-blue-600'}`}>
-              <FileText className="w-6 h-6" />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80">
+          <div className="flex items-start sm:items-center space-x-3 min-w-0 flex-1">
+            <div className={`p-2 sm:p-2.5 rounded-2xl text-white shadow-md shrink-0 ${isAyush ? 'bg-emerald-600' : 'bg-blue-600'}`}>
+              <FileText className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <h3 className="text-sm sm:text-lg font-black text-slate-900 dark:text-white truncate max-w-full">
                   {document.fileName}
                 </h3>
-                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
                   {t('ocr_status_completed')}
                 </span>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-300 flex items-center gap-1">
-                  <Sparkles className="w-3 h-3" />
+                  <Sparkles className="w-3 h-3 shrink-0" />
                   <span>Ollama Llama3.2 Enhanced</span>
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5 truncate">
                 Uploaded: {new Date(document.uploadedAt).toLocaleString()} • Patient ID: {document.patientId}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center justify-end space-x-2 shrink-0">
             <a
               href={fileUrl}
               target="_blank"
