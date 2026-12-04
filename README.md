@@ -10,6 +10,8 @@ pinned: false
 
 # MEDIKIOSK: AI-Assisted Adaptive Clinical History & Medical Timeline Platform
 
+**Live Website:** https://medsync-ai-ten.vercel.app
+
 MediKiosk is a patient-facing clinical intake platform built for healthcare settings and hackathon demonstrations. It features a conversational, **adaptive follow-up questioning AI** that dynamically gathers, extracts, and structures patient-reported medical histories prior to OPD consultations, while maintaining an immutable clinical safety boundary: **The AI does NOT diagnose, prescribe, or replace a doctor; the physician is the final clinical decision-maker.**
 
 ---
